@@ -144,7 +144,11 @@ export default class ClipMarkPlugin extends Plugin {
     });
     this.settings.license = applyLicenseVerification(this.settings.license, key, result, now);
     await this.saveSettings();
-    this.settingTab?.display();
+    const tab = this.settingTab as unknown as { update?: () => void; display?: () => void } | null;
+    if (tab) {
+      if (typeof tab.update === "function") tab.update();
+      else if (typeof tab.display === "function") tab.display();
+    }
     if (manual) {
       if (this.isPro()) {
         new Notice(

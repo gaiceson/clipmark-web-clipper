@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T02:55:13.704Z",
+  "generatedAt": "2026-12-21T03:05:58.130Z",
   "plugin": "ClipMark",
   "version": "1.0.0",
-  "bundleBytes": 94712,
+  "bundleBytes": 104823,
   "freePath": "Clippings/2026-12-21-clipmark-smoke-test-article.md",
   "freeFrontmatterKeys": [
     "title",
@@ -10,6 +10,16 @@
     "clipped_at"
   ],
   "freeBlocksBatch": "pro_required",
+  "settingsGroups": [
+    "License",
+    "Clipping",
+    "Pro features",
+    "Hybrid extraction",
+    "About"
+  ],
+  "settingsSearchReady": true,
+  "freeFolderDisabled": true,
+  "proFolderDisabled": false,
   "proPaths": [
     "Research/Web/2026-12-21-clipmark-smoke-test-article.md",
     "Research/Web/2026-12-21-clipmark-smoke-test-article-2.md"

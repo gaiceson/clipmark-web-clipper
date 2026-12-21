@@ -105,6 +105,18 @@ function requestUrlStub(req) {
   assert.equal(plugin.isPro(), false, "starts Free");
   assert.ok(plugin.commands.length >= 4, "expected at least 4 commands");
 
+  // Declarative settings (Obsidian 1.13+): indexed definitions with Pro-aware disabled predicates
+  const settingsTab = plugin.settingTabInstance;
+  assert.ok(settingsTab && typeof settingsTab.getSettingDefinitions === "function", "settings tab provides getSettingDefinitions");
+  const freeDefs = settingsTab.getSettingDefinitions();
+  assert.equal(freeDefs.length, 5, "5 settings groups");
+  assert.ok(!JSON.stringify(freeDefs).includes('heading":"General'), "no forbidden General heading");
+  const folderDefFree = freeDefs.flatMap((g) => g.items || []).find((d) => d.control && d.control.key === "folder");
+  assert.ok(folderDefFree, "folder control present");
+  const freeFolderDisabled = folderDefFree.control.disabled();
+  assert.equal(freeFolderDisabled, true, "folder is disabled on Free");
+  assert.equal(settingsTab.getControlValue("folder"), "Clippings");
+
   // Free single clip
   const freeSummary = await plugin.clipAndSave(["https://example.com/guide"]);
   assert.equal(freeSummary.failed.length, 0);
@@ -137,6 +149,12 @@ function requestUrlStub(req) {
     offline: false
   };
   assert.equal(plugin.isPro(), true, "Pro active via cached license");
+  const proDefs = settingsTab.getSettingDefinitions();
+  const folderDefPro = proDefs.flatMap((g) => g.items || []).find((d) => d.control && d.control.key === "folder");
+  const proFolderDisabled = folderDefPro.control.disabled();
+  assert.equal(proFolderDisabled, false, "folder is enabled on Pro");
+  await settingsTab.setControlValue("folder", "Research/Web");
+  assert.equal(plugin.settings.folder, "Research/Web", "setControlValue persists");
 
   // Pro batch clip with custom folder/template/pattern
   plugin.settings.folder = "Research/Web";
@@ -164,6 +182,10 @@ function requestUrlStub(req) {
     freePath,
     freeFrontmatterKeys: freeNote.split("\n").slice(1, 4).map((l) => l.split(":")[0]),
     freeBlocksBatch: blocked.failed[0].code,
+    settingsGroups: freeDefs.map((g) => g.heading),
+    settingsSearchReady: typeof settingsTab.getSettingDefinitions === "function",
+    freeFolderDisabled,
+    proFolderDisabled,
     proPaths: proSummary.succeeded.map((s) => s.path),
     proHasOutline: proNote.includes("## Outline"),
     proHasLinks: proNote.includes("## Links"),
