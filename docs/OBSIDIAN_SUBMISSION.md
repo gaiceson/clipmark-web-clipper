@@ -31,7 +31,13 @@ The `obsidianmd/obsidian-releases` repository's REST pulls endpoint returns HTTP
 | GitHub Release `1.0.0` (required by directory) | https://github.com/gaiceson/clipmark-web-clipper/releases/tag/1.0.0 — `main.js` (94,712 B), `manifest.json` (433 B), `styles.css` (1,551 B) |
 | GitHub Release `v1.0.0` (per handoff brief) | https://github.com/gaiceson/clipmark-web-clipper/releases/tag/v1.0.0 — same three assets (alternate tag) |
 
+## Validation evidence
+
+- `evidence/test-report-2026-12-21.json` — Vitest JSON report: **11 test files, 159/159 tests passed** (HTML→Markdown, extraction, frontmatter/YAML validity, filename sanitizer, URL parsing/validation, Free/Pro gating, Gumroad license verification + 7-day offline grace, RapidAPI bridge, batch clipping, vault writer, package/manifest policy checks).
+- `evidence/smoke-built-plugin.json` — built `main.js` (94,712 B) loaded with a mocked Obsidian module: Free single clip (3 basic frontmatter keys), Free batch blocked (`pro_required`), Pro batch of 2 URLs with custom folder/template/outline/links and duplicate-name suffix `-2` — **PASS**.
+- `evidence/live-extract-check.json` — same built `main.js` against two live public pages (Korean blog post + Wikipedia Markdown article): both clipped with outline, links, author and published date — **PASS**.
+- `evidence/gumroad-product-page-2026-12-21.png`, `evidence/github-release-v1.0.0-2026-12-21.png`, `evidence/obsidian-community-entry-2026-12-21.png`.
+
 ## Status
 
 - Directory entry created (draft mode until published). Automated review / publishing status: see the dashboard URL above and the final report.
-- Evidence screenshots: `evidence/gumroad-product-page-2026-12-21.png`, `evidence/github-release-v1.0.0-2026-12-21.png`, `evidence/obsidian-community-entry-2026-12-21.png` (submission dashboard).

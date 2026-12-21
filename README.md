@@ -90,6 +90,7 @@ npm install
 npm run typecheck
 npm test          # Vitest unit/integration suite (159 tests)
 npm run smoke     # loads the built main.js with a mocked Obsidian module and clips a fixture end-to-end
+npm run smoke:live # optional: same built bundle against two live public web pages (needs internet)
 npm run build     # esbuild -> main.js (not minified, not obfuscated)
 ```
 

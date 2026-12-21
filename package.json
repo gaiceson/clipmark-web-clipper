@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
     "test:watch": "vitest",
-    "smoke": "node scripts/smoke-built-plugin.cjs"
+    "smoke": "node scripts/smoke-built-plugin.cjs",
+    "smoke:live": "node scripts/live-extract-check.cjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
