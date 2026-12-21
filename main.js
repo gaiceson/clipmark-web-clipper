@@ -31,7 +31,7 @@ module.exports = __toCommonJS(main_exports);
 var import_obsidian3 = require("obsidian");
 
 // src/config.ts
-var PLUGIN_VERSION = "1.0.0";
+var PLUGIN_VERSION = "1.0.1";
 var GUMROAD_PRODUCT_PERMALINK = "clipmark-pro";
 var GUMROAD_PRODUCT_URL = `https://gaiceson.gumroad.com/l/${GUMROAD_PRODUCT_PERMALINK}`;
 var GUMROAD_PRODUCT_ID = "JeCLNV6iPdrNDlAOojabQA==";

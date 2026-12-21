@@ -67,7 +67,7 @@ Open **Settings → Community plugins → Browse**, search for **ClipMark**, and
 
 ### Manual / beta install (BRAT or manual)
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the latest GitHub release: https://github.com/gaiceson/clipmark-web-clipper/releases/tag/1.0.0
+1. Download `main.js`, `manifest.json`, and `styles.css` from the latest GitHub release: https://github.com/gaiceson/clipmark-web-clipper/releases/latest
 2. Copy them into `<your-vault>/.obsidian/plugins/clipmark-web-clipper/`.
 3. In Obsidian, enable **ClipMark - Web to Markdown Clipper** under **Settings → Community plugins**.
 

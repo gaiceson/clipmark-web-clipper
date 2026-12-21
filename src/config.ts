@@ -5,7 +5,7 @@
 
 export const PLUGIN_ID = "clipmark-web-clipper";
 export const PLUGIN_NAME = "ClipMark - Web to Markdown Clipper";
-export const PLUGIN_VERSION = "1.0.0";
+export const PLUGIN_VERSION = "1.0.1";
 export const PLUGIN_MIN_APP_VERSION = "1.5.0";
 export const AUTHOR = "Ohtoson";
 export const AUTHOR_URL = "https://github.com/gaiceson";
