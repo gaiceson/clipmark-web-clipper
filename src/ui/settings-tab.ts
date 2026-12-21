@@ -77,8 +77,8 @@ export class ClipMarkSettingTab extends PluginSettingTab {
       text: "A verified Pro license is cached for 7 days offline. If Gumroad cannot be reached, Pro stays active during that grace period; refunded, disputed or charged-back purchases lock immediately."
     });
 
-    // ---- General ----
-    new Setting(containerEl).setName("General").setHeading();
+    // ---- Clipping ----
+    new Setting(containerEl).setName("Clipping").setHeading();
 
     new Setting(containerEl)
       .setName("Clip folder")

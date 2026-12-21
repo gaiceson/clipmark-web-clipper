@@ -83,9 +83,17 @@ function slugify(text) {
   return slug;
 }
 var WINDOWS_RESERVED_RE = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+function stripControlCharacters(value, replacement = " ") {
+  let out = "";
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    out += code < 32 || code === 127 ? replacement : value[i];
+  }
+  return out;
+}
 function sanitizeFilename(input) {
   let value = String(input != null ? input : "").normalize("NFC");
-  value = value.replace(/[\u0000-\u001f\u007f]/g, " ");
+  value = stripControlCharacters(value, " ");
   value = value.replace(/[\\/:*?"<>|#^[\]{}]/g, " ");
   value = value.replace(/\s+/g, " ").trim();
   value = value.replace(/^\.+/, "").replace(/\.+$/g, "").trim();
@@ -152,7 +160,7 @@ function normalizeFolderPath(folder) {
 var SCHEME_RE = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 function stripTokenPunctuation(token) {
   let value = token.trim();
-  value = value.replace(/^[("'\[<]+/, "");
+  value = value.replace(/^[("'<[]+/, "");
   value = value.replace(/[).,;:!?'"\]>]+$/g, "");
   if (token.includes("(") && value.endsWith(")") === false) {
   }
@@ -1171,8 +1179,9 @@ function extractDocument(html, url, options = {}) {
 
 // src/frontmatter.ts
 function escapeYamlDoubleQuoted(value) {
-  const text = String(value != null ? value : "").replace(/\r\n?/g, "\n").replace(/\s+/g, " ").trim();
-  return text.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\u0000-\u001f\u007f]/g, " ");
+  const withoutControls = stripControlCharacters(String(value != null ? value : "").replace(/\r\n?/g, "\n"), " ");
+  const text = withoutControls.replace(/\s+/g, " ").trim();
+  return text.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 function formatReadingTime(minutes) {
   if (!Number.isFinite(minutes) || minutes <= 0) return "1 min";
@@ -1838,7 +1847,7 @@ function parseLinksFromMarkdown(markdown, baseUrl) {
     const key = safe.replace(/#.*$/, "");
     if (seen.has(key)) continue;
     seen.add(key);
-    const text = collapse(match[1]).replace(/\\([\[\]])/g, "$1") || key;
+    const text = collapse(match[1]).replace(/\\([[\]])/g, "$1") || key;
     links.push({
       text: text.slice(0, 120),
       href: key,
@@ -2219,7 +2228,7 @@ var ClipMarkSettingTab = class extends import_obsidian2.PluginSettingTab {
       cls: "clipmark-setting-note",
       text: "A verified Pro license is cached for 7 days offline. If Gumroad cannot be reached, Pro stays active during that grace period; refunded, disputed or charged-back purchases lock immediately."
     });
-    new import_obsidian2.Setting(containerEl).setName("General").setHeading();
+    new import_obsidian2.Setting(containerEl).setName("Clipping").setHeading();
     new import_obsidian2.Setting(containerEl).setName("Clip folder").setDesc(
       isPro ? "Folder where clipped notes are saved. Leave empty to save in the vault root." : `Free clips are saved to ${DEFAULT_FOLDER}. Custom folders are a Pro feature.`
     ).addText((text) => {

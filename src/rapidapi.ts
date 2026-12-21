@@ -85,7 +85,7 @@ export function parseLinksFromMarkdown(markdown: string, baseUrl: string): Extra
     const key = safe.replace(/#.*$/, "");
     if (seen.has(key)) continue;
     seen.add(key);
-    const text = collapse(match[1]).replace(/\\([\[\]])/g, "$1") || key;
+    const text = collapse(match[1]).replace(/\\([[\]])/g, "$1") || key;
     links.push({
       text: text.slice(0, 120),
       href: key,

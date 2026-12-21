@@ -6,19 +6,14 @@ import {
   DEFAULT_PRO_FRONTMATTER_TEMPLATE,
   MAX_FRONTMATTER_DESCRIPTION
 } from "./config";
-import { formatDateLocal, formatTimeLocal, slugify } from "./filename";
+import { formatDateLocal, formatTimeLocal, slugify, stripControlCharacters } from "./filename";
 import type { ClippedMetadata } from "./types";
 
 /** Escapes a value for use INSIDE double quotes in a single-line YAML scalar. */
 export function escapeYamlDoubleQuoted(value: unknown): string {
-  const text = String(value ?? "")
-    .replace(/\r\n?/g, "\n")
-    .replace(/\s+/g, " ")
-    .trim();
-  return text
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"')
-    .replace(/[\u0000-\u001f\u007f]/g, " ");
+  const withoutControls = stripControlCharacters(String(value ?? "").replace(/\r\n?/g, "\n"), " ");
+  const text = withoutControls.replace(/\s+/g, " ").trim();
+  return text.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 
 function formatReadingTime(minutes: number): string {

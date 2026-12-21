@@ -40,7 +40,7 @@ function sanitizeLicenseState(raw: unknown): LicenseState {
     reason: typeof value.reason === "string" ? value.reason : empty.reason,
     message: typeof value.message === "string" ? value.message : empty.message,
     offline: value.offline === true
-  } as LicenseState;
+  };
 }
 
 export function mergeSettings(raw: unknown): ClipMarkSettings {

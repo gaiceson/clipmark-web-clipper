@@ -37,13 +37,23 @@ export function slugify(text: string): string {
 
 const WINDOWS_RESERVED_RE = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 
+/** Replaces ASCII control characters (U+0000–U+001F and U+007F) without a control-char regex. */
+export function stripControlCharacters(value: string, replacement: string = " "): string {
+  let out = "";
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    out += code < 32 || code === 127 ? replacement : value[i];
+  }
+  return out;
+}
+
 /**
  * Removes characters that are illegal in filenames on Windows/macOS/Android,
  * Obsidian link-breaking characters (# ^ [ ] |), and control characters.
  */
 export function sanitizeFilename(input: string): string {
   let value = String(input ?? "").normalize("NFC");
-  value = value.replace(/[\u0000-\u001f\u007f]/g, " ");
+  value = stripControlCharacters(value, " ");
   value = value.replace(/[\\/:*?"<>|#^[\]{}]/g, " ");
   value = value.replace(/\s+/g, " ").trim();
   value = value.replace(/^\.+/, "").replace(/\.+$/g, "").trim();

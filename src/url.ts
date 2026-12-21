@@ -6,7 +6,7 @@ const SCHEME_RE = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 
 function stripTokenPunctuation(token: string): string {
   let value = token.trim();
-  value = value.replace(/^[("'\[<]+/, "");
+  value = value.replace(/^[("'<[]+/, "");
   // Strip common sentence punctuation around pasted URLs.
   value = value.replace(/[).,;:!?'"\]>]+$/g, "");
   // If the URL itself ends in a closing paren with a matching opening paren, keep it.
