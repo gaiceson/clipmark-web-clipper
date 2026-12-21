@@ -1,19 +1,24 @@
 {
-  "generatedAt": "2026-12-21T03:08:28.430Z",
+  "generatedAt": "2026-12-21T03:21:39.329Z",
   "mode": "live-http-fetch via built main.js",
   "requested": [
     "https://blog.aiautodeck.com/2026/12/ai-api-pricing-openai-claude-gemini-2026.html",
     "https://en.wikipedia.org/wiki/Markdown"
   ],
-  "succeeded": 1,
-  "failed": [
+  "succeeded": 2,
+  "failed": [],
+  "notes": [
     {
       "url": "https://blog.aiautodeck.com/2026/12/ai-api-pricing-openai-claude-gemini-2026.html",
-      "code": "http_429",
-      "error": "The page returned HTTP 429."
-    }
-  ],
-  "notes": [
+      "path": "Clippings/2026-12-21-ai-api-요금-비교-2026년-12월-openai-api-vs-claude-api-vs-gemini-ap.md",
+      "bytes": 14941,
+      "lines": 174,
+      "hasOutline": true,
+      "hasLinks": true,
+      "hasAuthor": true,
+      "hasPublished": true,
+      "title": "AI API 요금 비교 2026년 12월: OpenAI API vs Claude API vs Gemini API — 100만 토큰 원화 단가·무료 티어·할인"
+    },
     {
       "url": "https://en.wikipedia.org/wiki/Markdown",
       "path": "Clippings/2026-12-21-markdown-wikipedia.md",
@@ -26,5 +31,5 @@
       "title": "Markdown - Wikipedia"
     }
   ],
-  "result": "PARTIAL"
+  "result": "PASS"
 }
