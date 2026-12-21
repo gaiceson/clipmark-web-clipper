@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-21T02:51:17.921Z",
+  "plugin": "ClipMark",
+  "version": "1.0.0",
+  "bundleBytes": 94712,
+  "freePath": "Clippings/2026-12-21-clipmark-smoke-test-article.md",
+  "freeFrontmatterKeys": [
+    "title",
+    "source",
+    "clipped_at"
+  ],
+  "freeBlocksBatch": "pro_required",
+  "proPaths": [
+    "Research/Web/2026-12-21-clipmark-smoke-test-article.md",
+    "Research/Web/2026-12-21-clipmark-smoke-test-article-2.md"
+  ],
+  "proHasOutline": true,
+  "proHasLinks": true,
+  "proHasAdvancedMetadata": true,
+  "sidebarNoiseRemoved": true,
+  "commands": [
+    "clip-web-page",
+    "batch-clip-urls",
+    "clip-from-clipboard",
+    "verify-pro-license"
+  ],
+  "result": "PASS"
+}

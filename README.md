@@ -88,7 +88,8 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Ohtoson.
 ```bash
 npm install
 npm run typecheck
-npm test          # Vitest unit/integration suite
+npm test          # Vitest unit/integration suite (159 tests)
+npm run smoke     # loads the built main.js with a mocked Obsidian module and clips a fixture end-to-end
 npm run build     # esbuild -> main.js (not minified, not obfuscated)
 ```
 
