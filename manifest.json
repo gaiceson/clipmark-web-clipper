@@ -1,0 +1,10 @@
+{
+  "id": "clipmark-web-clipper",
+  "name": "ClipMark - Web to Markdown Clipper",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Clip web pages into clean Markdown notes with YAML frontmatter, metadata, outlines, and link lists. Supports single or batch clipping, custom templates, and optional hybrid extraction.",
+  "author": "Ohtoson",
+  "authorUrl": "https://github.com/gaiceson",
+  "isDesktopOnly": false
+}

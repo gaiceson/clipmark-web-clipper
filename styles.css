@@ -1,0 +1,80 @@
+/* ClipMark - Web to Markdown Clipper */
+
+.clipmark-modal {
+  min-width: min(520px, 86vw);
+}
+
+.clipmark-modal-desc {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.clipmark-url-input,
+.clipmark-batch-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.clipmark-batch-input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.clipmark-upgrade-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.clipmark-modal-status {
+  min-height: 1.4em;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.clipmark-modal-status.clipmark-error {
+  color: var(--text-error);
+}
+
+.clipmark-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.clipmark-settings .setting-item-description {
+  max-width: 52em;
+}
+
+.clipmark-license-input {
+  font-family: var(--font-monospace);
+  min-width: 260px;
+}
+
+.clipmark-template-input {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  min-width: min(420px, 60vw);
+}
+
+.clipmark-setting-note {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  margin: 8px 0 18px;
+}
